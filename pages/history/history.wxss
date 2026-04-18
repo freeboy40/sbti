@@ -1,0 +1,319 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 40rpx;
+}
+
+.history-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #7f8c8d;
+}
+
+.history-list {
+  margin-bottom: 30rpx;
+}
+
+.history-item {
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  border: 2rpx solid #e9ecef;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.item-number {
+  font-size: 24rpx;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.item-date {
+  font-size: 24rpx;
+  color: #adb5bd;
+}
+
+/* 人格图片展示 */
+.item-image-section {
+  width: 100%;
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  background: linear-gradient(135deg, #f8fff8, #edf6ef);
+  border-radius: 20rpx;
+  border: 1rpx solid #dbe8dd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.item-image {
+  width: 100%;
+  max-width: 500rpx;
+  height: 500rpx;
+  object-fit: contain;
+}
+
+.item-content {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.type-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 12rpx 24rpx;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-right: 20rpx;
+}
+
+.type-badge.hidden-type {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+}
+
+.type-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  flex: 1;
+}
+
+.hidden-icon {
+  font-size: 36rpx;
+  margin-left: 12rpx;
+}
+
+/* 人格介绍 */
+.item-intro {
+  margin-bottom: 24rpx;
+  padding: 20rpx;
+  background: #f8fff8;
+  border-radius: 12rpx;
+  border: 1rpx solid #dbe8dd;
+}
+
+.intro-text {
+  font-size: 28rpx;
+  color: #1e2a22;
+  line-height: 1.6;
+}
+
+/* 匹配度 */
+.item-match {
+  text-align: center;
+  padding: 16rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.item-match text {
+  font-size: 26rpx;
+  color: #6c757d;
+}
+
+.match-value {
+  color: #667eea !important;
+  font-weight: bold;
+  font-size: 30rpx !important;
+}
+
+/* 15 维度详解 */
+.item-dimensions {
+  background: #fff;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.dimensions-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+}
+
+.dimensions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.dimension-card {
+  padding: 16rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  border: 1rpx solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.dimension-header {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.dimension-code {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #4d6a53;
+  min-width: 50rpx;
+}
+
+.dimension-name-small {
+  font-size: 22rpx;
+  color: #6c757d;
+  flex: 1;
+}
+
+.dimension-level {
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.dimension-level.level-H {
+  background: #4d6a53;
+  color: #fff;
+}
+
+.dimension-level.level-M {
+  background: #6c8d71;
+  color: #fff;
+}
+
+.dimension-level.level-L {
+  background: #97b59c;
+  color: #fff;
+}
+
+.dimension-desc {
+  font-size: 22rpx;
+  color: #495057;
+  line-height: 1.5;
+}
+
+/* 人格描述 */
+.item-desc {
+  background: #fff;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.desc-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 12rpx;
+}
+
+.desc-text {
+  font-size: 26rpx;
+  color: #495057;
+  line-height: 1.8;
+}
+
+/* 操作按钮 */
+.item-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 72rpx;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border: none;
+}
+
+.action-btn.delete-btn {
+  background: #f8f9fa;
+  color: #dc3545;
+  border: 1rpx solid #dc3545;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #6c757d;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: #adb5bd;
+  display: block;
+}
+
+.bottom-actions {
+  text-align: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #e9ecef;
+}
+
+.clear-btn {
+  background: #fff;
+  color: #dc3545;
+  border: 1rpx solid #dc3545;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  height: 72rpx;
+}

@@ -1,0 +1,21 @@
+{
+  "desc": "sitemap 配置",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "pages/index/index"
+    },
+    {
+      "action": "allow",
+      "page": "pages/test/test"
+    },
+    {
+      "action": "allow",
+      "page": "pages/result/result"
+    },
+    {
+      "action": "allow",
+      "page": "pages/history/history"
+    }
+  ]
+}

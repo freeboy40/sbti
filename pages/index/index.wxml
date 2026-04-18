@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="hero">
+    <view class="eyebrow">
+      <text>🎯</text>
+      <text>MBTI 已经过时，SBTI 来了</text>
+    </view>
+    
+    <view class="hero-content">
+      <text class="title">SBTI 人格测试</text>
+      <text class="subtitle">探索真实自我，发现你的人格魅力</text>
+    </view>
+    
+    <view class="hero-actions">
+      <button class="btn-primary" bindtap="startTest">开始测试</button>
+      <button class="btn-secondary" bindtap="viewHistory">查看历史记录</button>
+    </view>
+    
+    <view class="features">
+      <view class="feature-item">
+        <text class="feature-icon">📝</text>
+        <text class="feature-text">32 道精选题目</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">⏱️</text>
+        <text class="feature-text">约 5 分钟完成</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">📊</text>
+        <text class="feature-text">15 维度分析</text>
+      </view>
+    </view>
+    
+    <view class="disclaimer-info">
+      <text class="disclaimer-text">本测试仅供娱乐，不作为专业心理评估</text>
+    </view>
+  </view>
+</view>

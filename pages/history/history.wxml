@@ -1,0 +1,79 @@
+<view class="container">
+  <view class="history-card">
+    <view class="header">
+      <text class="title">测试历史</text>
+      <text class="subtitle">最近 5 次测试结果</text>
+    </view>
+    
+    <view class="history-list" wx:if="{{history.length > 0}}">
+      <view class="history-item" wx:for="{{history}}" wx:key="timestamp" wx:for-index="index">
+        <view class="item-header">
+          <text class="item-number">第{{index + 1}}次</text>
+          <text class="item-date">{{item.date}}</text>
+        </view>
+        
+        <!-- 人格图片展示 -->
+        <view class="item-image-section" wx:if="{{item.image}}">
+          <image class="item-image" src="{{item.image}}" mode="aspectFit" lazy-load />
+        </view>
+        
+        <!-- 人格类型信息 -->
+        <view class="item-content">
+          <view class="type-badge {{item.isHidden ? 'hidden-type' : ''}}">
+            {{item.type}}
+          </view>
+          <text class="type-name">{{item.name}}</text>
+          <view class="hidden-icon" wx:if="{{item.isHidden}}">🎭</view>
+        </view>
+        
+        <!-- 人格介绍 -->
+        <view class="item-intro" wx:if="{{item.intro}}">
+          <text class="intro-text">{{item.intro}}</text>
+        </view>
+        
+        <!-- 匹配度 -->
+        <view class="item-match" wx:if="{{!item.isHidden}}">
+          <text>匹配度：</text>
+          <text class="match-value">{{item.matchPercentage}}%</text>
+        </view>
+        
+        <!-- 15 维度详解 -->
+        <view class="item-dimensions" wx:if="{{item.dimensions && item.dimensions.length > 0}}">
+          <text class="dimensions-title">十五维度详解</text>
+          <view class="dimensions-grid">
+            <view class="dimension-card" wx:for="{{item.dimensions}}" wx:key="code" wx:for-item="dim">
+              <view class="dimension-header">
+                <text class="dimension-code">{{dim.code}}</text>
+                <text class="dimension-name-small">{{dim.name}}</text>
+                <text class="dimension-level level-{{dim.level}}">{{dim.level}}</text>
+              </view>
+              <text class="dimension-desc">{{dim.description}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 人格描述 -->
+        <view class="item-desc" wx:if="{{item.desc}}">
+          <text class="desc-title">人格解读</text>
+          <text class="desc-text">{{item.desc}}</text>
+        </view>
+        
+        <!-- 操作按钮 -->
+        <view class="item-actions">
+          <button class="action-btn primary" bindtap="viewDetail" data-index="{{index}}">完整详情</button>
+          <button class="action-btn delete-btn" bindtap="deleteItem" data-index="{{index}}">删除</button>
+        </view>
+      </view>
+    </view>
+    
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无历史记录</text>
+      <text class="empty-hint">完成测试后会自动保存结果</text>
+    </view>
+    
+    <view class="bottom-actions" wx:if="{{history.length > 0}}">
+      <button class="clear-btn" bindtap="clearAll">清空所有历史</button>
+    </view>
+  </view>
+</view>

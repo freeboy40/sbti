@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="test-card">
+    <view class="header">
+      <text class="title">SBTI 人格测试</text>
+      <text class="subtitle">共 32 题，请认真作答</text>
+    </view>
+    
+    <view class="questions-container" scroll-y>
+      <view class="question-block" wx:for="{{questions}}" wx:key="index" wx:for-index="qIndex">
+        <view class="question-header">
+          <text class="question-number">第{{qIndex + 1}}题</text>
+        </view>
+        
+        <text class="question-text">{{item.text}}</text>
+        
+        <view class="options-list">
+          <view 
+            class="option-item {{answers[qIndex] == oIndex ? 'selected' : ''}}" 
+            wx:for="{{item.options}}" 
+            wx:key="index"
+            wx:for-item="option"
+            wx:for-index="oIndex"
+            bindtap="selectOption"
+            catchtap="selectOption"
+            data-q="{{qIndex}}"
+            data-o="{{oIndex}}"
+          >
+            <view class="option-radio">
+              <view class="radio-dot" wx:if="{{answers[qIndex] == oIndex}}"></view>
+            </view>
+            <text class="option-text">{{option.text}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="bottom-spacer"></view>
+    </view>
+    
+    <view class="submit-bar">
+      <button 
+        class="btn-submit {{canSubmit ? 'active' : ''}}" 
+        bindtap="submitAll"
+        disabled="{{!canSubmit}}"
+      >
+        提交并查看结果
+      </button>
+    </view>
+    
+    <view class="hint" wx:if="{{showHint}}">
+      <text>⚠️ 请先完成所有题目后再提交</text>
+    </view>
+  </view>
+</view>

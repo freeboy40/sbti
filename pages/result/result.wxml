@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="result-card" wx:if="{{result}}">
+    <view class="result-header">
+      <view class="share-badge" bindtap="shareResult">
+        <text>📸</text>
+        <text>截图分享</text>
+      </view>
+      <text class="share-hint">{{result.intro}}</text>
+    </view>
+    
+    <!-- 人格图片展示 -->
+    <view class="personality-image-section" wx:if="{{result.image}}">
+      <image class="personality-image" src="{{result.image}}" mode="aspectFit" lazy-load />
+    </view>
+    
+    <!-- 人格类型卡片 -->
+    <view class="type-box">
+      <text class="type-kicker">你的主类型</text>
+      <text class="type-code">{{result.type}}</text>
+      <text class="type-name">{{result.cn}}</text>
+      <view class="match-info" wx:if="{{!result.isHidden}}">
+        <text class="match-label">匹配度</text>
+        <text class="match-value">{{matchPercentage}}%</text>
+      </view>
+      <view class="hidden-badge" wx:if="{{result.isHidden}}">
+        <text class="hidden-icon">🎭</text>
+        <text class="hidden-text">隐藏人格</text>
+      </view>
+      <text class="type-description">{{result.desc}}</text>
+    </view>
+    
+    <!-- 15 维度详解 -->
+    <view class="dimensions-section">
+      <text class="section-title">十五维度详解</text>
+      <view class="dimensions-grid">
+        <view class="dimension-card" wx:for="{{dimensions}}" wx:key="code">
+          <view class="dimension-header">
+            <text class="dimension-code">{{item.code}}</text>
+            <text class="dimension-name-small">{{item.name}}</text>
+            <text class="dimension-level level-{{item.level}}">{{item.level}}</text>
+          </view>
+          <text class="dimension-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 人格解读 -->
+    <view class="interpretation-section">
+      <text class="section-title">人格解读</text>
+      <text class="interpretation-text">{{result.desc}}</text>
+    </view>
+    
+    <!-- 友情提示 -->
+    <view class="disclaimer-section">
+      <text class="disclaimer-title">友情提示</text>
+      <text class="disclaimer-text">本测试仅供娱乐，不作为专业心理评估，别拿它当诊断、面试、相亲、分手依据。</text>
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view class="actions">
+      <button class="btn-secondary" bindtap="restartTest">重新测试</button>
+      <button class="btn-primary" bindtap="goHome">回到首页</button>
+    </view>
+  </view>
+  
+  <view class="loading" wx:else>
+    <text>计算结果中...</text>
+  </view>
+</view>
